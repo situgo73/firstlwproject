@@ -62,7 +62,7 @@ export default function IntermediateProject() {
 			</section>
 
 			<footer className="mx-auto max-w-6xl px-6 py-8 text-center text-sm text-slate-400">
-				© {new Date().getFullYear()} Mi portfolio · Mi recorrido académico
+				© 2026 Mi portfolio · Mi recorrido académico
 			</footer>
 		</main>
 	);
