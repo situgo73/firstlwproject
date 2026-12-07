@@ -1,69 +1,114 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+
+const translations = {
+  es: {
+    name: "Litoral Works",
+    subtitle: "Hecho por Alexandre Angosto Navarro",
+    viewProjects: "Ver proyectos",
+    contact: "Contacto",
+    aboutTitle: "Sobre mí",
+    aboutText: "Soy un desarrollador web apasionado por crear experiencias digitales únicas. Actualmente estoy empezando a trabajar en proyectos que combinan diseño y funcionalidad, siempre buscando aprender y mejorar mis habilidades. Espero que disfrutes de mis primeros proyectos: uno básico, uno intermedio y uno avanzado. Gracias y bienvenido. Siéntete como en casa.",
+    projectsTitle: "Proyectos",
+    basicTitle: "Proyecto Básico",
+    basicDesc: "Descripción corta de lo que hace.",
+    intermediateTitle: "Proyecto Intermedio",
+    intermediateDesc: "Descripción del proyecto intermedio.",
+    advancedTitle: "Proyecto Avanzado",
+    advancedDesc: "Descripción del proyecto avanzado.",
+    viewProject: "Ver proyecto →",
+    contactTitle: "Contacto",
+    contactText: "¿Quieres trabajar conmigo?",
+    email: "tuemail@gmail.com",
+  },
+  en: {
+    name: "Litoral Works",
+    subtitle: "Make it by Alexandre Angosto Navarro",
+    viewProjects: "View Projects",
+    contact: "Contact",
+    aboutTitle: "About Me",
+    aboutText: "I'm a web developer passionate about creating unique digital experiences. I'm currently starting to work on projects that combine design and functionality, always looking to learn and improve my skills. I hope you enjoy my first projects: one basic, one intermediate and one advanced. Thank you and welcome. Make yourself at home.",
+    projectsTitle: "Projects",
+    basicTitle: "Basic Project",
+    basicDesc: "Short description of what it does.",
+    intermediateTitle: "Intermediate Project",
+    intermediateDesc: "Description of the intermediate project.",
+    advancedTitle: "Advanced Project",
+    advancedDesc: "Description of the advanced project.",
+    viewProject: "View Project →",
+    contactTitle: "Contact",
+    contactText: "Want to work with me?",
+    email: "tuemail@gmail.com",
+  },
+};
 
 export default function Home() {
+  const [lang, setLang] = useState<"es" | "en">("es");
+  const t = translations[lang];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+    <main className="min-h-screen bg-black text-white">
+      {/* Botón de idioma */}
+      <div className="fixed top-4 right-4 z-50">
+        <button
+          onClick={() => setLang(lang === "es" ? "en" : "es")}
+          className="px-4 py-2 bg-white text-black rounded-full text-sm font-medium hover:bg-gray-200 transition"
+        >
+          {lang === "es" ? "EN" : "ES"}
+        </button>
+      </div>
+
+      {/* HERO */}
+      <section className="flex flex-col items-center justify-center min-h-screen px-4 text-center">
+        <h1 className="text-5xl md:text-7xl font-bold mb-4">{t.name}</h1>
+        <p className="text-xl md:text-2xl text-gray-400 max-w-2xl">{t.subtitle}</p>
+        <div className="mt-8 flex gap-4">
+          <a href="#proyectos" className="px-6 py-3 bg-white text-black rounded-full font-medium hover:bg-gray-200 transition">
+            {t.viewProjects}
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+          <a href="#contacto" className="px-6 py-3 border border-white rounded-full font-medium hover:bg-white hover:text-black transition">
+            {t.contact}
           </a>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* ABOUT ME */}
+      <section id="sobre-mi" className="py-20 px-4 max-w-4xl mx-auto">
+        <h2 className="text-3xl md:text-4xl font-bold mb-6">{t.aboutTitle}</h2>
+        <p className="text-lg text-gray-300 leading-relaxed">{t.aboutText}</p>
+      </section>
+
+      {/* PROJECTS */}
+      <section id="proyectos" className="py-20 px-4 max-w-6xl mx-auto">
+        <h2 className="text-3xl md:text-4xl font-bold mb-10 text-center">{t.projectsTitle}</h2>
+        <div className="grid md:grid-cols-2 gap-8">
+          <div className="border border-gray-800 rounded-xl p-6 hover:border-gray-600 transition">
+            <h3 className="text-2xl font-semibold mb-2">{t.basicTitle}</h3>
+            <p className="text-gray-400 mb-4">{t.basicDesc}</p>
+            <a href="/projects/basic" className="text-blue-400 hover:underline">{t.viewProject}</a>
+          </div>
+          <div className="border border-gray-800 rounded-xl p-6 hover:border-gray-600 transition">
+            <h3 className="text-2xl font-semibold mb-2">{t.intermediateTitle}</h3>
+            <p className="text-gray-400 mb-4">{t.intermediateDesc}</p>
+            <a href="/projects/intermediate" className="text-blue-400 hover:underline">{t.viewProject}</a>
+          </div>
+          <div className="border border-gray-800 rounded-xl p-6 hover:border-gray-600 transition">
+            <h3 className="text-2xl font-semibold mb-2">{t.advancedTitle}</h3>
+            <p className="text-gray-400 mb-4">{t.advancedDesc}</p>
+            <a href="/projects/advanced" className="text-blue-400 hover:underline">{t.viewProject}</a>
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contacto" className="py-20 px-4 text-center">
+        <h2 className="text-3xl md:text-4xl font-bold mb-6">{t.contactTitle}</h2>
+        <p className="text-lg text-gray-400 mb-6">{t.contactText}</p>
+        <a href={`mailto:${t.email}`} className="text-xl text-blue-400 hover:underline">
+          {t.email}
+        </a>
+      </section>
+    </main>
   );
 }
