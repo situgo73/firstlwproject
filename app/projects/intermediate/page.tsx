@@ -13,7 +13,7 @@ export default function IntermediateProject() {
           		← Volver al inicio
         	</Link>
 			<header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-				<a href="#inicio" className="text-lg font-bold tracking-tight">
+				<a href="../../" className="text-lg font-bold tracking-tight">
 					Mi portfolio<span className="text-cyan-400">.</span>
 				</a>
 				<nav aria-label="Navegación principal" className="flex gap-6 text-sm text-slate-300">
