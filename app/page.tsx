@@ -20,8 +20,27 @@ const translations = {
     viewProject: "Ver proyecto →",
     contactTitle: "Contacto",
     contactText: "¿Quieres trabajar conmigo?",
-    email: "tuemail@gmail.com",
-  },
+    email: "alexhugo20032012@gmail.com",
+    },
+  ch: {
+    name: "Litoral Works",
+    subtitle: "由 Alexandre Angosto Navarro 制作",
+    viewProjects: "查看项目",
+    contact: "联系",
+    aboutTitle: "关于我",
+    aboutText: "我是一名热衷于创造独特数字体验的网页开发者。目前我正开始做一些结合设计与功能的项目，一直在努力学习和提升自己的技能。希望你喜欢我的首批项目：一个基础的、一个中级的和一个高级的。谢谢，欢迎光临。把这里当成自己家一样就好。",
+    projectsTitle: "项目",
+    basicTitle: "基础项目",
+    basicDesc: "项目功能的简短描述。",
+    intermediateTitle: "中级项目",
+    intermediateDesc: "中级项目的描述。",
+    advancedTitle: "高级项目",
+    advancedDesc: "高级项目的描述。",
+    viewProject: "查看项目 →",
+    contactTitle: "联系",
+    contactText: "想和我合作吗？",
+    email: "alexhugo20032012@gmail.com"
+    },
   en: {
     name: "Litoral Works",
     subtitle: "Make it by Alexandre Angosto Navarro",
@@ -39,12 +58,12 @@ const translations = {
     viewProject: "View Project →",
     contactTitle: "Contact",
     contactText: "Want to work with me?",
-    email: "tuemail@gmail.com",
-  },
+    email: "alexhugo20032012@gmail.com",
+    },
 };
 
 export default function Home() {
-  const [lang, setLang] = useState<"es" | "en">("es");
+  const [lang, setLang] = useState<"es" | "en" | "ch">("es");
   const t = translations[lang];
 
   return (
@@ -52,10 +71,10 @@ export default function Home() {
       {/* Botón de idioma */}
       <div className="fixed top-4 right-4 z-50">
         <button
-          onClick={() => setLang(lang === "es" ? "en" : "es")}
+          onClick={() => setLang(lang === "es" ? "en" : lang === "en" ? "ch" : "es")}
           className="px-4 py-2 bg-white text-black rounded-full text-sm font-medium hover:bg-gray-200 transition"
         >
-          {lang === "es" ? "EN" : "ES"}
+          {lang === "es" ? "EN" : lang === "en" ? "CH" : "ES"}
         </button>
       </div>
 
