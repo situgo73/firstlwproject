@@ -79,7 +79,7 @@ export default function BasicProject() {
 								<h3 className="mt-4 text-xl font-semibold">{study.title}</h3>
 								{study.link && (
 									<a href={study.link} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-cyan-400 hover:text-cyan-300">
-										Centro  sitio web
+										Centro  siti
 									</a>
 								)}
 							</article>
